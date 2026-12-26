@@ -87,6 +87,7 @@
   .gallery-grid,
   .corporate-grid,
   .about-section__body,
+  .about-gallery,
   .menu-section__head,
   .gallery-section__head {
     min-width: 0;
@@ -135,6 +136,10 @@
 
   .hero-section {
     min-height: 720px;
+  }
+
+  .hero-image {
+    background-position: 54% center;
   }
 
   .hero-content {
@@ -210,28 +215,36 @@
 
   .menu-highlight {
     min-width: 0;
-    grid-template-columns: 26px minmax(0, 1fr) 18px;
+    grid-template-columns: 96px minmax(0, 1fr) 18px;
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    row-gap: 4px;
   }
 
-  .menu-highlight > div {
+  .menu-highlight__copy {
     min-width: 0;
   }
 
   .menu-highlight p {
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
+  .gallery-card,
   .gallery-card--1,
   .gallery-card--2,
   .gallery-card--3,
-  .gallery-card--4 {
+  .gallery-card--4,
+  .gallery-card--5,
+  .gallery-card--6,
+  .gallery-card--7,
+  .gallery-card--8 {
     grid-column: 1 / -1;
     grid-row: auto;
     min-height: 230px;
   }
 
   .gallery-card--1 {
-    min-height: 300px;
+    min-height: 290px;
   }
 
   .corporate-card,

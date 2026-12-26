@@ -8,6 +8,72 @@
 .about-section__body .lead-copy { max-width: 680px; color: var(--parchment); font: 500 clamp(1.8rem, 3.2vw, 3.3rem)/1.05 var(--font-display); letter-spacing: .025em; text-transform: uppercase; }
 .about-section__body .text-link { margin-top: 25px; }
 
+.about-gallery {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.about-gallery__card {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #24140c;
+  border: 1px solid rgba(245,236,220,.13);
+}
+
+.about-gallery__card img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.78) contrast(1.04);
+  transition: transform .45s cubic-bezier(.23,1,.32,1), filter .45s ease;
+}
+
+.about-gallery__card::after {
+  content: "";
+  position: absolute;
+  inset: 38% 0 0;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent, rgba(24,12,6,.88));
+  pointer-events: none;
+}
+
+.about-gallery__card:hover img {
+  transform: scale(1.04);
+  filter: saturate(1) contrast(1.05);
+}
+
+.about-gallery__card figcaption {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
+  z-index: 2;
+}
+
+.about-gallery__card figcaption span {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--amber);
+  font: 800 9px var(--font-body);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.about-gallery__card figcaption strong {
+  display: block;
+  color: var(--parchment);
+  font: 700 clamp(1.3rem, 2.2vw, 2.1rem)/.96 var(--font-display);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
 @media (max-width: 1100px) and (min-width: 901px) {
   .desktop-nav { gap: 14px; }
   .desktop-nav button { font-size: 9px; }
@@ -36,12 +102,22 @@
   .gallery-section__head,
   .corporate-grid,
   .about-section__body { grid-template-columns: 1fr; gap: 24px; }
-  .gallery-card--1 { grid-column: span 12; grid-row: auto; min-height: 380px; }
+  .menu-highlight { grid-template-columns: 36px 136px minmax(0, 1fr) auto; gap: 1rem; }
+  .menu-highlight__thumb { width: 136px; height: 92px; }
+  .gallery-card--1 { grid-column: span 12; grid-row: auto; min-height: 360px; }
   .gallery-card--2,
   .gallery-card--3,
-  .gallery-card--4 { grid-column: span 4; min-height: 220px; }
+  .gallery-card--4,
+  .gallery-card--5 { grid-column: span 6; min-height: 230px; }
+  .gallery-card--6,
+  .gallery-card--7,
+  .gallery-card--8 { grid-column: span 4; min-height: 210px; }
   .corporate-card { min-height: 360px; }
   .corporate-card img { min-height: 360px; }
+}
+
+@media (max-width: 760px) {
+  .about-gallery { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 600px) {
@@ -49,16 +125,34 @@
   .gallery-section__head h2,
   .corporate-copy h2,
   .about-section__head h2 { font-size: clamp(2.9rem, 12vw, 4.7rem); }
-  .menu-highlight { grid-template-columns: 32px 1fr auto; gap: 10px; padding: 16px 0; }
+  .menu-highlight {
+    grid-template-columns: 96px minmax(0, 1fr) 18px;
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    row-gap: 4px;
+    padding: 16px 0;
+  }
+  .menu-highlight__thumb { grid-column: 1; grid-row: 1 / span 2; width: 96px; height: 72px; }
+  .menu-highlight__index { grid-column: 2; grid-row: 1; align-self: end; }
+  .menu-highlight__copy { grid-column: 2; grid-row: 2; align-self: start; }
+  .menu-highlight__arrow { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+  .menu-highlight:hover .menu-highlight__thumb img { transform: none; }
   .menu-highlight strong { font-size: 1.65rem; }
   .menu-highlight p { font-size: 12px; }
-  .gallery-grid { gap: 8px; }
-  .gallery-card--1 { min-height: 310px; }
+  .gallery-grid { gap: 10px; }
+  .gallery-card,
   .gallery-card--2,
   .gallery-card--3,
-  .gallery-card--4 { min-height: 165px; }
-  .gallery-card figcaption { right: 10px; bottom: 10px; left: 10px; }
-  .gallery-card figcaption strong { font-size: 1.1rem; }
+  .gallery-card--4,
+  .gallery-card--5,
+  .gallery-card--6,
+  .gallery-card--7,
+  .gallery-card--8 { grid-column: 1 / -1; grid-row: auto; min-height: 230px; }
+  .gallery-card--1 { grid-column: 1 / -1; grid-row: auto; min-height: 290px; }
+  .gallery-card figcaption { right: 12px; bottom: 12px; left: 12px; }
+  .gallery-card figcaption strong { font-size: 1.2rem; }
+  .about-gallery__card:hover img { transform: none; }
+  .about-gallery__card figcaption { right: 14px; bottom: 14px; left: 14px; }
   .corporate-card { min-height: 290px; box-shadow: 7px 7px 0 rgba(74,44,24,.14); }
   .corporate-card img { min-height: 290px; }
   .about-section__body .lead-copy { font-size: 1.7rem; }

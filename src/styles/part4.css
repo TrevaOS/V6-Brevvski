@@ -4,9 +4,22 @@
 .booking-intro { margin: 24px 0 34px; color: #6e5640; line-height: 1.6; font-size: 14px; max-width: 320px; }
 .booking-panel form { display: flex; flex-direction: column; gap: 17px; }
 .booking-panel label { display: flex; flex-direction: column; gap: 8px; color: #a6712e; font: 10px "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
-.booking-panel input, .booking-panel select { width: 100%; border: 0; border-bottom: 1px solid rgba(51,32,15,.25); border-radius: 0; padding: 11px 0; background: transparent; color: var(--ink); font: 14px "Manrope", sans-serif; outline: none; }
-.booking-panel input::placeholder { color: rgba(51,32,15,.42); }
-.booking-panel input:focus, .booking-panel select:focus { border-bottom-color: var(--amber); }
+.booking-panel input, .booking-panel select, .booking-panel textarea { width: 100%; border: 0; border-bottom: 1px solid rgba(51,32,15,.25); border-radius: 0; padding: 11px 0; background: transparent; color: var(--ink); font: 14px "Manrope", sans-serif; outline: none; resize: vertical; }
+.booking-panel input::placeholder, .booking-panel textarea::placeholder { color: rgba(51,32,15,.42); }
+.booking-panel input:focus, .booking-panel select:focus, .booking-panel textarea:focus { border-bottom-color: var(--amber); }
+.booking-error { padding: 10px 12px; border: 1px solid rgba(176,42,32,.32); background: rgba(176,42,32,.07); color: #8c231a; font: 600 12px/1.5 var(--font-body); }
+.booking-panel form .button[disabled] { opacity: .65; cursor: wait; transform: none; }
+a.nav-book, a.button, a.visit-bar__action { text-decoration: none; }
+button.nav-location { background: none; border: 0; padding: 0; cursor: pointer; transition: color .2s ease; }
+button.nav-location:hover { color: var(--parchment); }
+button.hero-scroll { background: none; border: 0; padding: 0; cursor: pointer; transition: color .2s ease; }
+button.hero-scroll:hover { color: var(--parchment); }
+.visit-bar__item--link { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; transition: color .2s ease; }
+.visit-bar__item--link:hover strong { color: var(--amber); }
+button.menu-highlight { width: 100%; background: none; border: 0; border-bottom: 1px solid rgba(51,32,15,.2); text-align: left; cursor: pointer; transition: background .2s ease; }
+button.menu-highlight:hover { background: rgba(74,44,24,.04); }
+button.menu-highlight:hover .menu-highlight__arrow { transform: translate(3px, -3px); }
+.menu-highlight__arrow { transition: transform .25s var(--ease-snap); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .booking-panel form .button { margin-top: 13px; }
 .booking-footnote { display: flex; gap: 8px; align-items: center; margin-top: 22px; color: #8a7258; font: 10px "IBM Plex Mono", monospace; letter-spacing: .05em; }
